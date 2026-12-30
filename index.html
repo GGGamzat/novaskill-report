@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaSkill: нужен ли свой отдел продаж</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f7;--card:#fff;--ink:#1b2047;--mute:#5d6283;--line:#d5d8e8;--blue:#4450c8;--dusk:#f2a12e;--bad:#c23b4e;--ok:#16805f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12142b;--card:#1c1f3d;--ink:#eef0ff;--mute:#a7abce;--line:#343861;--blue:#8c97ff;--dusk:#f5ae45;--bad:#ff7d8d;--ok:#52d3a8}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:0 16px 48px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h1,h2,.num{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(24px,5vw,42px);margin:0 0 12px}
+h2{font-size:clamp(19px,3vw,26px);margin:0 0 16px}
+p{max-width:68ch}
+.mute{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border-radius:8px;padding:14px}
+.num{display:block;font-size:26px}
+button{font:600 15px 'Golos Text',system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--dusk);outline-offset:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.cta{background:var(--dusk);border:0;color:#1b2047;font-size:17px;padding:13px 22px}
+.row{display:grid;grid-template-columns:minmax(90px,170px) 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.track{background:var(--line);border-radius:4px;height:18px;overflow:hidden}
+.fill{height:100%;background:var(--blue);transition:width .3s}
+.fill.hi{background:var(--dusk)}
+.day{display:grid;grid-template-columns:repeat(48,1fr);height:44px;border-radius:6px;overflow:hidden;background:var(--line);margin-top:18px}
+.day i{grid-column:38/46;background:var(--dusk)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.status{display:inline-block;padding:4px 14px;border-radius:99px;color:var(--card);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 4px;border-bottom:1px solid var(--line)}
+td+td{text-align:right;font-weight:600}
+#rec{background:var(--card);border-radius:8px;padding:24px;margin-top:40px;border-top:6px solid var(--dusk)}
+li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+<p class="mute">NovaSkill, отчёт за июнь–август 2026</p>
+<h1>Да, свой отдел нужен. Переходить поэтапно и с вечерними сменами</h1>
+<p>Поток почти удвоился за два месяца, а первое касание занимает 8 часов 40 минут. Нужен штат из 12 менеджеров; на дни запусков сохраняем подрядчика.</p>
+<div class="grid">
+<div class="kpi"><span class="num">+91%</span>тёплых контактов, июнь→август</div>
+<div class="kpi"><span class="num">6%</span>получают ответ за 15 минут</div>
+<div class="kpi"><span class="num">64%</span>контактов приходят вечером</div>
+<div class="kpi"><span class="num">12</span>менеджеров в штате с резервом</div>
+</div>
+<button class="cta" data-rec>Показать рекомендацию</button>
+</section>
+
+<section>
+<h2>Поток растёт каждый месяц</h2>
+<div class="tabs" id="periods"></div>
+<div class="grid" id="kpis"></div>
+<p class="mute">Тёплые контакты в день</p><div id="cLeads"></div>
+<p class="mute">Горячие заявки в день</p><div id="cHot"></div>
+<p class="mute">Живой запуск (около 2 дней): в среднем 420 контактов в день, пик 690; до 86 горячих заявок за день.</p>
+</section>
+
+<section>
+<h2>Лиды приходят вечером и долго ждут</h2>
+<p>64% контактов приходят за 4 часа, с 18:30 до 22:30.</p>
+<div class="day" role="img" aria-label="Пиковое окно с 18:30 до 22:30"><i></i></div>
+<div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div class="grid">
+<div class="kpi"><span class="num">8 ч 40 м</span>медиана первого касания</div>
+<div class="kpi"><span class="num">34%</span>получают ответ за 3 рабочих часа</div>
+<div class="kpi"><span class="num">65%</span>входящих сообщений сначала видит только автоответ</div>
+</div>
+<p>Если работа распределена как поток, в августе на вечер приходится около 31 часа из 48. Чтобы успеть в тот же вечер, нужно <b>около 8 человек одновременно</b>. Поэтому смены должны накрывать пик, например 14:00–22:30.</p>
+</section>
+
+<section>
+<h2>Где теряются клиенты</h2>
+<div class="tabs" id="funnels"></div>
+<div id="funnel" style="margin-top:18px"></div>
+<p id="fNote"></p>
+</section>
+
+<section>
+<h2>Нагрузка на команду</h2>
+<p>Меняйте число менеджеров в смене. Период берётся из переключателя выше.</p>
+<label><input type="checkbox" id="launch"> День запуска (420 контактов)</label>
+<p><label for="n">Менеджеров в смене: <b id="nOut"></b></label><input type="range" id="n" min="4" max="20" value="7"></p>
+<span class="status" id="status"></span>
+<div class="grid" id="load"></div>
+<p class="mute">Норма: 7 полезных часов за смену. Дефицит: загрузка выше 100%, баланс: 85–100%, резерв: ниже 85%. Часы для июня, июля и запуска пересчитаны пропорционально контактам от 48 часов в августе (оценка).</p>
+<p><b>Сейчас у подрядчика:</b> 12 менеджеров, в смене 9,2; на человека 96 звонков, 118 сообщений, 128 минут телефона с гудками и 6,2 часа зафиксированной активности в день. Людей в смене больше расчётных 7, но ответы медленные: вероятно, дело в графике и порядке обработки, а не только в числе людей.</p>
+</section>
+
+<section>
+<h2>Сколько людей нанять</h2>
+<div class="tabs" id="sched"></div>
+<p><label for="r">Резерв на отпуска, болезни и пики: <b id="rOut"></b></label><input type="range" id="r" min="0" max="35" step="5" value="20"></p>
+<table id="staff"></table>
+<p class="mute">Резерв 20% является допущением: в исходных данных коэффициента нет. В задании указаны и 6 смен в неделю, и график 5/2; основной расчёт сделан для 5/2, вариант 6/1 доступен для сравнения.</p>
+</section>
+
+<section id="rec" hidden tabindex="-1">
+<h2>Рекомендация: гибридный переход</h2>
+<p><b>Почему:</b> поток вырос с 92 до 176 контактов в день, скорость ответа низкая, а своя команда даёт прямое управление графиком и качеством.</p>
+<ol>
+<li><b>Недели 1–4.</b> Нанять ядро из 6 менеджеров, передать им часть вечернего потока и сравнивать с подрядчиком.</li>
+<li><b>Недели 5–8.</b> Довести штат до 12, переводить основной поток частями, если пилот не хуже подрядчика по оплатам.</li>
+<li><b>Дальше.</b> Подрядчика оставить на запуски: день запуска требует около 17 человек, на пике 690 контактов около 27.</li>
+</ol>
+<p><b>Цели пилота (предложение):</b> ответ за 15 минут не менее 40% (сейчас 6%), за 3 рабочих часа не менее 80% (сейчас 34%), оплата из горячих заявок не ниже 43%.</p>
+<p class="mute">Данных о стоимости нет, поэтому экономию этот отчёт не доказывает. Перед полным переходом нужно сравнить расходы на свой отдел и подрядчика.</p>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s), fmt=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:1});
+const P={'Июнь':[92,9],'Июль':[127,14],'Август':[176,18]};
+const F={'Тёплые контакты':[[100,64,18,7],'Самая большая потеря: из 64 начавших диалог заказ оформляют 18 (28%).'],
+'Горячие заявки':[[100,82,61,43],'Из горячих заявок полностью платят 43%, примерно в 6 раз чаще, чем из тёплых (7%). Их стоит обрабатывать первыми.']};
+let period='Август', funnel='Тёплые контакты', days=5;
+
+function tabs(id,names,current,on){
+  $(id).innerHTML=names.map(n=>`<button type="button" aria-pressed="${n==current}">${n}</button>`).join('');
+  [...$(id).children].forEach((b,i)=>b.onclick=()=>{on(names[i]);[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x==b))});
+}
+const bar=(label,v,max,hi)=>`<div class="row"><span>${label}</span><div class="track"><div class="fill ${hi?'hi':''}" style="width:${v/max*100}%"></div></div><b>${v}</b></div>`;
+const kpi=(v,t)=>`<div class="kpi"><span class="num">${v}</span>${t}</div>`;
+
+function drawPeriod(){
+  const [c,h]=P[period];
+  $('#kpis').innerHTML=kpi(c,'контактов в день')+kpi(h,'горячих заявок в день')+kpi(fmt(c/h),'контакта на одну горячую заявку')+kpi(Math.ceil(48*c/176/7),'менеджеров нужно в смене');
+  ['#cLeads','#cHot'].forEach((id,i)=>$(id).innerHTML=Object.keys(P).map(m=>bar(m,P[m][i],i?18:176,m==period)).join(''));
+}
+function drawFunnel(){
+  const [v,note]=F[funnel];
+  $('#funnel').innerHTML=['Всего','Начали диалог','Заказ или деньги','Оплатили за 14 дней'].map((t,i)=>bar(t,v[i],100,i==3)).join('');
+  $('#fNote').textContent=note;
+}
+function drawLoad(){
+  const n=+$('#n').value, c=$('#launch').checked?420:P[period][0], hours=48*c/176, per=hours/n, u=per/7;
+  const [text,color]=u>1?['Дефицит','--bad']:u>=.85?['Баланс','--ok']:['Резерв','--blue'];
+  $('#nOut').textContent=n;
+  $('#status').textContent=text;
+  $('#status').style.background=`var(${color})`;
+  $('#load').innerHTML=kpi(fmt(per)+' ч','полезной работы на человека')+kpi(Math.round(u*100)+'%','загрузка')+kpi(fmt(c/n),'контактов на человека');
+}
+function drawStaff(){
+  const r=+$('#r').value, base=Math.ceil(49/days), total=Math.ceil(base*(100+r)/100);
+  $('#rOut').textContent=r+'%';
+  $('#staff').innerHTML=[['Полезной работы в день','48 ч'],['Нужно в смене: 48 / 7 = 6,9','7 чел.'],['Смен в неделю: 7 × 7','49'],[`Базовый штат: 49 / ${days}, вверх`,base+' чел.'],['Штат с резервом',total+' чел.']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+}
+
+tabs('#periods',Object.keys(P),period,v=>{period=v;drawPeriod();drawLoad()});
+tabs('#funnels',Object.keys(F),funnel,v=>{funnel=v;drawFunnel()});
+tabs('#sched',['График 5/2','График 6/1'],'График 5/2',v=>{days=v.includes('5/2')?5:6;drawStaff()});
+$('#n').oninput=$('#launch').onchange=drawLoad;
+$('#r').oninput=drawStaff;
+$('[data-rec]').onclick=()=>{const s=$('#rec');s.hidden=false;s.scrollIntoView();s.focus({preventScroll:true})};
+drawPeriod();drawFunnel();drawLoad();drawStaff();
+</script>
+</body>
+</html>
